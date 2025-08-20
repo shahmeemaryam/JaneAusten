@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jane Austen — A Timeless Author</title>
+  <meta name="description" content="A clean, responsive static website celebrating Jane Austen—her life, works, quotes, and enduring legacy." />
+  <style>
+    :root{
+      --bg: #0f172a;
+      --panel: #111827;
+      --muted: #94a3b8;
+      --ink: #e5e7eb;
+      --accent: #eab308;
+      --accent-2: #38bdf8;
+      --ring: rgba(56,189,248,.35);
+      --card: #0b1220;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink); background: radial-gradient(1200px 600px at 80% -20%, #1d2a44 0%, var(--bg) 50%) fixed;
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 1rem}
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(8px); background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(15,23,42,.6)); border-bottom: 1px solid rgba(148,163,184,.15);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 0}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:700}
+    .brand .dot{width:.65rem;height:.65rem;border-radius:999px;background:var(--accent)}
+    .nav a{opacity:.9;text-decoration:none}
+    .nav .links{display:flex;gap:1rem;flex-wrap:wrap}
+    .nav .links a{padding:.35rem .6rem;border-radius:10px}
+    .nav .links a:hover, .nav .links a:focus{background:rgba(56,189,248,.12); outline: 2px solid transparent;}
+
+    .hero{position:relative; overflow:hidden}
+    .hero-inner{display:grid; grid-template-columns: 1.2fr .8fr; gap:2rem; align-items:center; padding:4rem 0 3rem}
+    .badge{display:inline-flex;align-items:center;gap:.5rem; font-size:.85rem; color:var(--muted); background:rgba(148,163,184,.08); border:1px solid rgba(148,163,184,.18); padding:.35rem .6rem; border-radius:999px}
+    .badge .sparkle{width:.7rem;height:.7rem;border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 20px var(--accent-2)}
+    h1{margin:.35rem 0 0; font-size:clamp(2rem, 5vw, 3rem); line-height:1.1}
+    .lead{color:var(--muted); margin:.75rem 0 1.5rem; font-size:1.05rem}
+    .cta{display:flex; gap:.75rem; flex-wrap:wrap}
+    .btn{cursor:pointer; border:none; border-radius:14px; padding:.75rem 1rem; font-weight:600; letter-spacing:.2px; transition: transform .08s ease;}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b1220}
+    .btn-ghost{background:rgba(148,163,184,.08); color:var(--ink); border:1px solid rgba(148,163,184,.2)}
+    .portrait{width:100%; aspect-ratio: 4/5; border-radius:16px; overflow:hidden; border:1px solid rgba(148,163,184,.2); position:relative;}
+    .portrait img{width:100%; height:100%; object-fit:cover; display:block}
+    .portrait figcaption{font-size:.85rem; color:var(--muted); text-align:center; padding:.5rem}
+
+    section{padding:3rem 0}
+    section h2{font-size:clamp(1.35rem,3.5vw,2rem); margin:0 0 .75rem}
+    .kicker{color:var(--muted); font-size:.95rem; margin:0 0 1.25rem}
+
+    .grid{display:grid; gap:1rem}
+    @media(min-width: 720px){
+      .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+      .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    }
+    .card{background: linear-gradient(180deg, rgba(56,189,248,.06), rgba(56,189,248,0)); border:1px solid rgba(148,163,184,.2); border-radius:16px; padding:1rem; position:relative}
+    .card h3{margin:.2rem 0 .25rem; font-size:1.1rem}
+    .card p{margin:.25rem 0; color:var(--muted)}
+    .card img{width:100%; border-radius:12px; margin-bottom:.5rem}
+    .tag{display:inline-block; font-size:.75rem; color:#0b1220; background:linear-gradient(135deg, var(--accent), var(--accent-2)); padding:.25rem .5rem; border-radius:999px}
+
+    .timeline{position:relative; margin-left:1rem}
+    .timeline:before{content:""; position:absolute; left:-.2rem; top:.2rem; bottom:.2rem; width:2px; background:rgba(148,163,184,.25)}
+    .time-item{position:relative; margin:0 0 1.1rem 0}
+    .time-item:before{content:""; position:absolute; left:-.42rem; top:.4rem; width:.5rem; height:.5rem; border-radius:999px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 0 4px rgba(56,189,248,.08)}
+    .time-item h4{margin:0 0 .25rem}
+    .time-item p{margin:0; color:var(--muted)}
+
+    blockquote{margin:0; padding:1rem; border-radius:16px; background:linear-gradient(180deg, rgba(234,179,8,.09), rgba(56,189,248,.05)); border:1px dashed rgba(148,163,184,.35)}
+    blockquote p{margin:.25rem 0}
+
+    table{width:100%; border-collapse:collapse; border:1px solid rgba(148,163,184,.2); border-radius:12px; overflow:hidden}
+    thead th{background:rgba(148,163,184,.08); text-align:left; padding:.6rem}
+    tbody td{padding:.6rem; border-top:1px solid rgba(148,163,184,.12); color:var(--ink)}
+
+    footer{border-top:1px solid rgba(148,163,184,.15); color:var(--muted); padding:2rem 0 3rem}
+    .small{font-size:.9rem}
+
+    .row{display:flex; gap:1rem; flex-wrap:wrap}
+    .grow{flex:1 1 300px}
+    .center{display:grid; place-items:center}
+    .mt-1{margin-top:.25rem} .mt-2{margin-top:.5rem} .mt-3{margin-top:1rem}
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Site brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Jane Austen</span>
+      </div>
+      <div class="links" role="menubar">
+        <a role="menuitem" href="#about">About</a>
+        <a role="menuitem" href="#works">Works</a>
+        <a role="menuitem" href="#timeline">Timeline</a>
+        <a role="menuitem" href="#quotes">Quotes</a>
+        <a role="menuitem" href="#adaptations">Adaptations</a>
+        <a role="menuitem" href="#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" role="banner">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge"><span class="sparkle" aria-hidden="true"></span>Celebrating a literary icon</span>
+        <h1>Jane Austen (1775–1817)</h1>
+        <p class="lead">English novelist known for her keen observations of society, sparkling irony, and enduring love stories.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#works">Explore Works</a>
+          <a class="btn btn-ghost" href="#about">Learn More</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="https://th.bing.com/th/id/OIP.DC256LI7yb54Cs0oHL2GzQHaFj?w=289&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Portrait of Jane Austen painted by her sister Cassandra, c. 1810">
+        <figcaption class="small">Austen wrote primarily between 1790–1817, shaping the English novel.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">About Jane Austen</h2>
+        <p class="kicker">A brief biography</p>
+        <div class="row">
+          <div class="grow card">
+            <img src="https://th.bing.com/th/id/OIP.NPlcsMF7dhd2W3F_DKnuQgHaKO?w=161&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Engraved portrait of Jane Austen">
+            <h3>Life</h3>
+            <p>Born in Steventon, Hampshire, England, Jane Austen was the seventh of eight children.</p>
+          </div>
+          <div class="grow card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Chawton_House%2C_Hampshire.jpg" alt="Chawton House, where Jane Austen lived and wrote">
+            <h3>Style & Themes</h3>
+            <p>Distinctive for free indirect discourse, witty dialogue, social realism, and moral nuance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" aria-labelledby="works-title">
+      <div class="container">
+        <h2 id="works-title">Major Works</h2>
+        <p class="kicker">Six completed novels (publication years)</p>
+        <div class="grid cols-3">
+          <article class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/SenseAndSensibilityTitlePage.jpg" alt="Title page of Sense and Sensibility">
+            <div class="tag">1811</div>
+            <h3>Sense and Sensibility</h3>
+            <p>Elinor and Marianne Dashwood navigate love and financial precarity.</p>
+          </article>
+          <article class="card">
+            <img src="https://th.bing.com/th/id/OIP.b8W4R0oL76QFIPxBJjXSEAHaKi?w=119&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Title page of Pride and Prejudice">
+            <div class="tag">1813</div>
+            <h3>Pride and Prejudice</h3>
+            <p>Elizabeth Bennet and Mr. Darcy spar in a comedy of manners.</p>
+          </article>
+          <article class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/MansfieldParkTitlePage.jpg" alt="Title page of Mansfield Park">
+            <div class="tag">1814</div>
+            <h3>Mansfield Park</h3>
+            <p>Fanny Price's quiet strength challenges her adoptive family.</p>
+          </article>
+          <article class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/EmmaTitlePage.jpg" alt="Title page of Emma">
+            <div class="tag">1815</div>
+            <h3>Emma</h3>
+            <p>A clever matchmaker learns the limits of her own understanding.</p>
+          </article>
+          <article class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/NorthangerAbbeyTitlePage.jpg" alt="Title page of Northanger Abbey">
+            <div class="tag">1817</div>
+            <h3>Northanger Abbey</h3>
+            <p>A playful parody of Gothic fiction starring Catherine Morland.</p>
+          </article>
+          <article class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/PersuasionTitlePage.jpg" alt="Title page of Persuasion">
+            <div class="tag">1817</div>
+            <h3>Persuasion</h3>
+            <p>Anne Elliot reunites with Captain Wentworth in a tale of second chances.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <h2 id="timeline-title">Timeline</h2>
+        <p class="kicker">Key moments in Austen's life</p>
+        <div class="timeline">
+          <div class="time-item"><h4>1775 — Birth</h4><p>Born on 16 December in Steventon, Hampshire.</p></div>
+          <div class="time-item"><h4>1790–1799 — Juvenilia</h4><p>Writes short pieces and parodies that develop her wit.</p></div>
+          <div class="time-item"><h4>1811 — First Novel Published</h4><p><em>Sense and Sensibility</em> appears anonymously.</p></div>
+          <div class="time-item"><h4>1813–1815 — Success</h4><p><em>Pride and Prejudice</em> and <em>Emma</em> cement her reputation.</p></div>
+          <div class="time-item"><h4>1817 — Final Works & Passing</h4><p><em>Northanger Abbey</em> and <em>Persuasion</em> are published posthumously; Austen dies on 18 July in Winchester.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotes" aria-labelledby="quotes-title">
+      <div class="container">
+        <h2 id="quotes-title">Memorable Quotes</h2>
+        <p class="kicker">A sampling of Austen's voice</p>
+        <div class="grid cols-2">
+          <blockquote><p>“It is a truth universally acknowledged...”</p><p class="small">— Pride and Prejudice</p></blockquote>
+          <blockquote><p>“Silly things do cease to be silly...”</p><p class="small">— Emma</p></blockquote>
+          <blockquote><p>“Know your own happiness...”</p><p class="small">— Sense and Sensibility</p></blockquote>
+          <blockquote><p>“I declare after all there is no enjoyment like reading!”</p><p class="small">— Pride and Prejudice</p></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="adaptations" aria-labelledby="adaptations-title">
+      <div class="container">
+        <h2 id="adaptations-title">Adaptations & Legacy</h2>
+        <p class="kicker">Why Austen endures</p>
+        <div class="grid cols-3">
+          <article class="card">
+            <img src="" alt="1995 Pride and Prejudice miniseries poster">
+            <h3>Film & TV</h3>
+            <p>From the 1995 miniseries to recent films, adaptations continue to introduce audiences to Austen.</p>
+          </article>
+          <article
